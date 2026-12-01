@@ -1,0 +1,13 @@
+POLITICA INTERNA DE STOCK
+
+1. Un producto se considera EN RIESGO cuando su cantidad disponible es
+   menor o igual a 3 unidades.
+
+2. Un producto se considera AGOTADO cuando su cantidad es 0. Los productos
+   agotados deben reportarse de inmediato al area de compras.
+
+3. Los productos de la categoria 'redes' son criticos para el negocio: su
+   umbral de riesgo sube a 5 unidades en lugar de 3.
+
+4. Todo reporte de inventario debe incluir el valor total inmovilizado,
+   calculado como la suma de cantidad por precio de cada producto.

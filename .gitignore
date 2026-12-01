@@ -1,0 +1,19 @@
+# Claves y secretos: nunca se suben
+clave.txt
+.env
+.env.*
+*.env
+# Cualquier .txt puede contener una clave; se ignoran todos salvo los
+# que el proyecto necesita (se listan abajo con "!").
+*.txt
+!requirements.txt
+!datos/politica_stock.txt
+
+# Datos generados al correr el agente
+consumo.jsonl
+reportes/
+inventario.db
+
+# Python
+__pycache__/
+*.pyc
