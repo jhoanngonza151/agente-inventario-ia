@@ -9,7 +9,10 @@ queda registrada con su costo exacto (una corrida completa cuesta menos de
 un décimo de centavo de dólar).
 
 ![demo](demo.gif)
-<!-- El GIF de demostración se añadirá próximamente. -->
+
+*La misma orden ejecutada sobre los dos proveedores, cambiando solo una
+variable de entorno (`$env:PROVEEDOR="claude"`): el costo pasa de $0 con
+Gemini a $0.001565 con Claude.*
 
 ## Qué hace
 
