@@ -14,6 +14,62 @@ un décimo de centavo de dólar).
 variable de entorno (`$env:PROVEEDOR="claude"`): el costo pasa de $0 con
 Gemini a $0.001565 con Claude.*
 
+```
+PS C:\...\agente-herramientas> python agente.py "Revisa que productos estan en riesgo segun la politica interna y escribe un reporte"
+Objetivo: Revisa que productos estan en riesgo segun la politica interna y escribe un reporte
+
+  [1] el modelo llama: leer_archivo({'nombre_archivo': 'politica_stock.txt'})
+  [2] el modelo llama: calcular_valor_inmovilizado({'umbral_general': 3, 'umbral_redes': 5})
+  [3] el modelo llama: escribir_reporte({'nombre_archivo': 'reporte_riesgo.md', 'contenido': '...'})
+He revisado la política interna de stock, calculado las cifras con la herramienta correspondiente y generado el reporte de inventario.
+
+El reporte ha sido guardado exitosamente con el nombre `reporte_riesgo.md`.
+
+**Resumen del reporte:**
+- **Valor Total Inmovilizado (todos los productos):** 16310.55
+- **Subtotal de los productos en riesgo:** 3174.50
+- **Productos en riesgo y agotados detectados:** Laptop Lenovo ThinkPad E14, Monitor Samsung 24 pulgadas, Mouse Logitech M170, Router Mikrotik hAP ax2 y Disco SSD Kingston 480GB (agotado).
+
+Costo de esta corrida: $0.000000
+
+PS C:\...\agente-herramientas> $env:PROVEEDOR="claude"
+PS C:\...\agente-herramientas> python agente.py "Revisa que productos estan en riesgo segun la politica interna y escribe un reporte"
+Objetivo: Revisa que productos estan en riesgo segun la politica interna y escribe un reporte
+
+  [1] el modelo llama: leer_archivo({'nombre_archivo': 'politica_stock.txt'})
+  [2] el modelo llama: calcular_valor_inmovilizado({'umbral_general': 3, 'umbral_redes': 5})
+  [3] el modelo llama: escribir_reporte({'nombre_archivo': 'reporte_riesgo_inventario.md', 'contenido': '...'})
+Revisé la política interna de stock y generé el reporte en `reportes\reporte_riesgo_inventario.md`.
+
+**Productos en riesgo (5):**
+
+| Producto | Categoría | Cantidad | Estado |
+|---|---|---|---|
+| Laptop Lenovo ThinkPad E14 | laptops | 3 | En riesgo |
+| Monitor Samsung 24 pulgadas | monitores | 2 | En riesgo |
+| Mouse Logitech M170 | perifericos | 1 | En riesgo |
+| Router Mikrotik hAP ax2 | redes | 4 | En riesgo (umbral de redes, 5) |
+| Disco SSD Kingston 480GB | almacenamiento | 0 | **Agotado** |
+
+**Acción urgente:** el Disco SSD Kingston 480GB está agotado. La política exige reportarlo de inmediato al área de compras.
+
+**Cifras:**
+- Subtotal de los productos en riesgo: 3174.50
+- Valor total inmovilizado (todos los productos del inventario): 16310.55
+
+Costo de esta corrida: $0.001565
+```
+
+Las dos corridas dieron cifras idénticas: 16310.55 de valor total
+inmovilizado y 3174.50 de subtotal en riesgo. Coinciden porque el cálculo lo
+hace `calcular_valor_inmovilizado` en Python, no el modelo. Que dos
+proveedores distintos produzcan el mismo número es la evidencia de que sacar
+la aritmética del modelo era la decisión correcta.
+
+La presentación, en cambio, sí difiere: Claude escribió el reporte como
+tabla Markdown y Gemini como lista con viñetas, porque en este proyecto el
+formato de salida no está restringido por un esquema.
+
 ## Qué hace
 
 La pregunta, en lenguaje natural:
